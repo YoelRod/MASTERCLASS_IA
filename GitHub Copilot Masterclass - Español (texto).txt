@@ -1,0 +1,1286 @@
+===== Página 1 / 102 =====
+GitHub 
+Copilot 
+Masterclass Bienvenidos a la Sesión
+
+===== Página 2 / 102 =====
+● Sin código manual: todo el código se produce con Copilot. 
+● Experiencia de inmersión total. 
+● Desde lo básico hasta una visión completa de las funcionalidades de Copilot 
+● Incorporación de conceptos generales de Inteligencia Artificial , para sentar bases de conocimiento estándar La agenda 
+Un día intensivo de desarrollo con Copilot 
+¿Por qué este formato de 1 día? 
+Hemos diseñado una experiencia más compacta e intensiva , que combina 50% teoría y 50% práctica .
+ En una sola jornada vas a: 
+● Descubrir el verdadero potencial de Copilot. 
+● Explorar nuevas capacidades que te llevarán más allá de tu zona de confort. 
+● Construir habilidades prácticas que podrás aplicar de inmediato en tus proyectos. 
+● Contar con un marco conceptual sólido sobre IA, que te permitirá entender cómo se integra y potencia el uso de Copilot en tu 
+trabajo diario 
+Este formato busca aprovechar al máximo tu tiempo, enfocándose en trabajar directamente con casos reales de tu día a día , garantizando 
+que al finalizar el workshop te lleves herramientas concretas para potenciar tu forma de programar. “Cuanto más lo usas, más formas 
+encuentras de sacarle provecho.” 
+Recurso recomendado sobre Copilot en VS Code 
+https://code.visualstudio.com/docs/copilot/overview
+
+===== Página 3 / 102 =====
+Contamos con un canal dedicado en Slack  para la gente que tomó la 
+MasterClass. 
+● Comenta éxitos, desafíos, por donde no te funcionó, 
+investigaciones, nuevas tools! 
+● Documenta enfoques interesantes que puedan inspirar a otros. 
+● Comparte!!! 
+Mantente conectado 
+“¿Qué pasa si me quedo atascado?” 
+No te rindas. Cambia la perspectiva y sigue adelante: 
+1. Reformula tu prompt. 
+2. Divide el problema en pasos más pequeños 
+3. Inicia un nuevo chat 
+4. Pide ideas de prompts a tus colegas. 
+5. Consulta en el canal de Slack del workshop 
+#latam-ai-masterclass
+
+===== Página 4 / 102 =====
+Nuestro Cronograma 
+Sesión Horario 
+Introducción 9:00 – 9:30 
+AI Teórica 9:30 - 11:30 
+Uso de herramientas 11:30 - 12:00 
+Consultas - Workshop 12:00 - 13:00 
+Lunch 13:00 - 14:00 
+Más funciones de Copilot 14:00 - 15:00 
+Uso de herramientas 15:00 - 15:30 
+Consultas - Workshop 15:30 - 16:30 
+Cierre 16:30 - 17:00 Sesiones de seguimiento 
+● Nos dividiremos en grupos pequeños  
+● Cada grupo tendrá sesiones dedicadas de 
+10–15 minutos .
+● Serán como “visitas virtuales de escritorio” para 
+asegurar que todos reciban atención 
+● Puedes compartir pantalla , colaborar y 
+ayudarse entre compañeros .
+
+===== Página 5 / 102 =====
+Métricas de éxito 
+En las que nos enfocamos ● Reconocer patrones de productividad .
+● Superar áreas de desafío .
+● Identiﬁcar soluciones creativas .
+● Incorporación de mejores prácticas  en el ﬂujo de 
+trabajo. 
+● Conﬁanza y autonomía  en el uso de Copilot y conceptos 
+básicos de IA. 
+El foco está en el desarrollo de habilidades , no solo en la 
+velocidad.
+
+===== Página 6 / 102 =====
+Large Language Models (LLMs) 
+& Tokens Comencemos con algo de contexto
+
+===== Página 7 / 102 =====
+● Modelos fundacionales  entrenados con cantidades masivas de datos 
+○ (libros, sitios web, código, toda Wikipedia, documentación, etc.). 
+○ GPT-4 de OpenAI fue entrenado con aproximadamente 13 trillones de 
+tokens 
+● Su funcionamiento se basa en predecir el siguiente token en una secuencia 
+○ Importante: los LLMs no “entienden” el lenguaje, solo trabajan con 
+tokens .
+Large Language Models (LLMs) 
+Cada color en la secuencia representa un token diferente El modelo “adivina” el siguiente 
+token .
+
+===== Página 8 / 102 =====
+● Los tokens  son fragmentos de texto. 
+● (Generalmente 1 token ≈ 4 caracteres en inglés ).
+● Context Window  = (límite de tokens de entrada) + (límite de tokens de salida). 
+● Los LLMs pueden tener límites distintos de tokens para entrada  y salida 
+● Regla práctica: ~10–15 tokens por línea de código .
+● Analogía: los tokens son para los LLMs lo que los bits/bytes  son para una 
+computadora → unidades fundamentales de entrada, salida y cómputo 
+Tokens 
+4 tokens = 15 caracteres 
+Modelo Input token limit Output token limit 
+GPT-5 256k 32k
+Claude 3.7 Sonnet 
+Extended 192k 64k
+Claude 4.0 Sonnet 
+Extended 1M 100k 
+Gemini 2.5 Pro 1M 65k
+3 tokens = 1 palabra
+
+===== Página 9 / 102 =====
+😕
+ Pérdida de contexto 
+Los LLMs pueden perder contexto inesperadamente, ya 
+que los tokens se “empujan” fuera de la ventana y la 
+información se olvida. 
+🤖
+ Non-deterministic 
+El modelo puede dar respuestas diferentes a la misma 
+pregunta en intentos distintos. 
+Esto hace que sea difícil saber cuándo se obtuvo la mejor 
+respuesta. 
+📖
+ Desconocimiento de información privada 
+Los LLMs no están entrenados con nuestra información 
+interna. Por lo tanto, no conocen el código privado de 
+Visma, archivos en Google Drive, etc 😵 
+ Alucinaciones 
+Los LLMs pueden generar respuestas inventadas o referirse 
+a información inexistente (por ejemplo, versiones de 
+paquetes o librerías que no existen).   A esto se lo 
+denomina comúnmente “alucinaciones” de los LLMs. 
+📚
+ Fecha límite de conocimiento 
+Los LLMs suelen tener un punto de corte de conocimiento  y 
+no saben nada posterior a esa fecha. 
+👉
+ Es crucial no aceptar respuestas sin un análisis crítico .
+Desafíos para los LLMs
+
+===== Página 10 / 102 =====
+GitHub 
+Copilot 
+Ahora sí, manos a la obra
+
+===== Página 11 / 102 =====
+Asistente de código interactivo  Disponible para múltiples IDEs 
+(Visual Studio Code, JetBrains, etc.), aunque Visual Studio Code suele ser el mejor IDE para 
+aprovechar Copilot 
+●Copilot ofrece múltiples modos 
+○ IntelliSense  → autocompletado de código. 
+○ Inline Chat  → chat dentro del editor, en contexto del código. 
+○ Quick Chat  → chat rápido para consultas generales. 
+○ Ask Mode  → hacer preguntas específicas sobre el código. 
+○ Edit Mode  → solicitar modificaciones directas en el código. 
+○ Agent Mode  → ejecución más autónoma, con pasos encadenados 
+👉
+ Estos modos permiten adaptar Copilot a diferentes necesidades, desde sugerencias simples 
+hasta asistencia más avanzada. GitHub Copilot
+
+===== Página 12 / 102 =====
+Copilot Mode: IntelliSense 
+… también conocido como “tab completion”, “ghost text” o simplemente “code completions” 
+● Sugiere código para insertar en el cursor  o en la línea activa (se acepta 
+presionando Tab).
+● Considera el código cercano (contexto)  para las sugerencias. 
+● Está siempre activo por defecto .
+De manera alternativa, podemos extender IntelliSense con Next Edit 
+Suggestions (NES): 
+● Permite que las sugerencias funcionen también sobre código existente , no 
+solo en el cursor o línea activa. 
+● Activar 
+github.copilot.nextEditSuggestions.enabled 
+editor.inlineSuggest.edits.showCollapsed  (opcional) 
+👉
+ Así, IntelliSense pasa de simples autocompletados a ser una herramienta 
+más poderosa y proactiva .
+
+===== Página 13 / 102 =====
+● Simplemente escribe un comentario en lenguaje 
+natural , describiendo lo que quieres hacer. 
+● Copilot genera el código inmediatamente después 
+del comentario .Copilot Mode: IntelliSense (Prompt comments)
+
+===== Página 14 / 102 =====
+Copilot Mode: Quick Chat 
+● “Chat rápido y general” .
+● Panel separado con ejemplos de código. 
+● Formato 1 pregunta – 1 respuesta .
+● Posibilidad de continuar la conversación en la ventana de chat.
+
+===== Página 15 / 102 =====
+Copilot Mode: Inline chat 
+● Acceso fácil y rápido a un LLM que puede generar 
+código en tu archivo y posición actual .
+● Atajos de teclado :
+○ Cmd-I    (MacOs) 
+○ Ctrl-I      (Windows) 
+● Es contextual : directamente ligado al código en el que 
+estás trabajando. 
+● Se centra en prompts pequeños  relacionados con las 
+líneas actuales. 
+● La respuesta queda integrada en el editor .
+👉
+ Ideal para trabajar sin salir de tu archivo y mantener el 
+ﬂujo de desarrollo.
+
+===== Página 16 / 102 =====
+Copilot Mode: Ask 
+●Chat interactivo 
+○ permite conversación de ida y vuelta. 
+○ Posibilidad de iniciar una nueva conversación en cualquier 
+momento .
+○ Consultas sobre tecnología en general .
+○ Discusión directa sobre nuestro código .
+● Fácil de usar con múltiples comandos y etiquetas .
+● Puede generar código  que luego podemos decidir aplicar desde el 
+mismo chat.
+
+===== Página 17 / 102 =====
+Copilot Mode: Edit 
+Inicia una sesión de edición  donde podemos: 
+● Conservar cambios. 
+Aceptar cambios. 
+● Deshacer cambios en uno o varios archivos. 
+● Excelente para editar múltiples archivos  cuando sabemos 
+con precisión qué queremos lograr. 
+Podemos agregar más 
+contexto  (por ejemplo, 
+incluir archivos adicionales). 👉
+ Ideal cuando buscamos aplicar cambios 
+consistentes y controlados en el proyecto.
+
+===== Página 18 / 102 =====
+Copilot Mode: Agent 
+●Actúa como un programador autónomo y par. 
+○ Puede realizar tareas de codiﬁcación de múltiples pasos 
+●Es capaz de iterar sobre su propio output para completar 
+una tarea completa según la solicitud del usuario. 
+○ Se autocorrige en un bucle hasta que la tarea queda 
+ﬁnalizada. 
+●El modo Agente puede: 
+○ Analizar la base de código y leer archivos relevantes. 
+○ Proponer ediciones de archivos. 
+○ Ejecutar comandos de terminal y pruebas. 
+○ Responder a errores de compilación y de linting. 
+○ Monitorear la terminal y la salida de las pruebas. 
+⚠
+ Este es el modo más lento, ya que debe 
+trabajar durante más tiempo.
+
+===== Página 19 / 102 =====
+●Habilita checkpoints  en la conﬁguración. 
+●Permite restaurar diferentes estados de las 
+conversaciones de chat. 
+○Revertir ediciones. 
+○Volver a puntos especíﬁcos 
+●Especialmente útil cuando se realizan cambios 
+en múltiples archivos. 
+●También puedes rehacer la acción de restaurar 
+un checkpoint .Checkpoints
+
+===== Página 20 / 102 =====
+Seleccionando el LLM correcto 
+Model Input token limit Output token limit 
+GPT-5 256k 32k
+Claude 4.0 Sonnet 
+Extended 1M 100k 
+Gemini Flash 2.5 1M 65k● Los modelos pueden producir respuestas muy diferentes (ej. 
+por su entrenamiento o arquitectura). 
+● Algunos modelos son más lentos que otros (y viceversa). 
+● Cada modelo tiene su propia ventana de contexto. 
+● Algunos modelos incluso tienen límites de uso ( rate limit ) → 
+recibirás un mensaje de error apropiado. 
+Buenos modelos: 
+● Claude Sonnet 4 
+● Gemini 2.5 Pro 
+● GPT-5 
+👉
+ Experimento recomendado:  prueba qué modelo te gusta más. 
+ ⚠
+ Se recomienda no usar GPT-4o .
+
+===== Página 21 / 102 =====
+Comandos 
+● /ﬁx – Mejorar código problemático 
+● /explain  – Entender código complejo 
+● /doc  – Escribir documentación 
+● /tests  – Generar pruebas unitarias (no visto en este workshop) 
+● /optimize  – Optimizar código (no disponible en VS Code) 
+● … y más (explóralos en VS Code) 
+Contexto 
+● #fetch  – Agregar una url al contexto 
+● #selection  – Agregar la región de código actualmente seleccionada 
+● … y más (explóralos en VS Code)
+
+===== Página 22 / 102 =====
+Extensiones 
+Extensiones de Copilot 
+Son integraciones que amplían la funcionalidad de Copilot Chat, permitiendo a los desarrolladores 
+incorporar herramientas externas, servicios y comportamientos personalizados. 
+Ejemplos: 
+● @azure  – Tiene contexto sobre los servicios de Azure, cómo usarlos y desplegarlos. 
+● @workspace  – Tiene contexto sobre el código en tu workspace . Úsalo cuando quieras que Copilot 
+considere la estructura de tu proyecto, cómo interactúan las distintas partes del código o los 
+patrones de diseño. 
+● @vscode  – Conoce las funciones, conﬁguraciones y APIs de VS Code. 
+● @terminal  – Tiene contexto sobre la terminal de VS Code y su contenido. Úsalo cuando necesites 
+ayuda para crear o depurar comandos de terminal. 
+● @github  – Permite usar habilidades especíﬁcas de Copilot para GitHub (ver recurso).
+
+===== Página 23 / 102 =====
+Ejemplo de uso /explain 
+Podemos dirigir a Copilot a 
+tareas específicas 
+➡
+ Por ejemplo: explicar  
+(command ) un archivo específico 
+(context ).
+
+===== Página 24 / 102 =====
+Característica Inline chat Ask Edit Agent 
+Cambios en el 
+código Solo en el archivo 
+actual Puede aplicar 
+sugerencias Puede editar 
+múltiples archivos Puede editar 
+múltiples archivos 
+Velocidad Rápido Rápido Rápido Lento 
+Ejecutar comandos No No No Sí
+Otros Tiene su propia 
+ventana de chat Puede revisar 
+múltiples archivos — Puede iterar sobre 
+su propio trabajo Comparando modos
+
+===== Página 25 / 102 =====
+github.com/copilot 
+We can also use Copilot directly inside github.com/copilot  
+and it can also do GitHub actions for us
+
+===== Página 26 / 102 =====
+github.com/copilot  - Spaces 
+We can also create Spaces to 
+ground Copilot to speciﬁc 
+contexts and tasks. 
+Such as: 
+●Providing our own 
+instructions 
+●Adding sources, both from 
+○Our repository 
+○Or local ﬁles
+
+===== Página 27 / 102 =====
+github.com/copilot  - Agents 
+We can also use Copilot Agents directly on  github.com/copilot  and delegate GitHub 
+issues for it to work on.
+
+===== Página 28 / 102 =====
+● Experimenta con diferentes enfoques. 
+● Comparte tus descubrimientos en Slack. 
+● Pide ayuda cuando lo necesites. 
+● Aprende de los demás. 
+¡Empecemos a programar! 💡
+¿Listos para probarlo? 
+Tareas posibles 
+● Probar IntelliSense 
+● Probar el chat en línea ( inline chat ), aprender el atajo de teclado. 
+● Usar los diferentes modos de Copilot ( Ask, Edit y Agent ).
+● Probar el chat completo: conversar con Copilot sobre tu codebase .
+○ Ejemplo: ¿dónde está cierta funcionalidad? 
+○ ¿Qué partes deberían probarse? (usa @workspace) 💡
+
+===== Página 29 / 102 =====
+Ronda de insights 
+➔ Desafíos iniciales enfrentados 
+➔ Compartir primeros logros – ¿qué 
+está funcionando bien? 
+➔ ¿Algo revelador o algún aha moment  
+hasta ahora?
+
+===== Página 30 / 102 =====
+Almuerzo break
+
+===== Página 31 / 102 =====
+Estrategias de Prompting Veamos algunas
+
+===== Página 32 / 102 =====
+💡
+Consejos para Prompting 
+● Sé claro y especíﬁco al dar un prompt. 
+● Da instrucciones directas sobre el resultado que 
+esperas. 
+● Incluye restricciones o contexto relevante. 
+●🚫
+ No incluyas contexto innecesario. 
+● Si das ejemplos al LLM, colócalos al inicio o al ﬁnal de 
+tu prompt. 
+● Debido a las ventanas de contexto, trabajar de forma 
+iterativa con múltiples prompts puede ayudar. 
+● Ejemplo (refactorizar un archivo): 
+● Generar comentarios en el código. 
+● Luego generar mejores convenciones de nombres. 
+● Después encapsular la lógica de funciones más 
+grandes. 
+● Etc.
+❓
+ ¿Qué puede pasar cuando incluimos 
+contexto innecesario?
+
+===== Página 33 / 102 =====
+⛓
+ Chain of Thought (CoT) 
+¿Qué es? 
+Chain of Thought (CoT) es una técnica de prompting 
+que mejora el razonamiento y la toma de decisiones 
+guiando al modelo a descomponer problemas 
+complejos en pasos lógicos y secuenciales. 
+Cuándo usarlo: 
+Cuando necesitas razonamiento de múltiples pasos. 
+Cuando tienes un enfoque estructurado para una 
+tarea. 
+Ejemplos: análisis, desafíos de programación y 
+problemas STEM. “Tengo un problema X que debe resolverse de 
+forma eficiente. Piensa paso a paso.” 
+(Opcional) “Resume brevemente el enfoque 
+antes de dar la respuesta final. Si faltan datos, 
+indícalos y propone supuestos razonables.” 
+(Opcional) “Devuelve primero el plan y luego la 
+solución.” 
+Ejemplo de prompt 
+You
+
+===== Página 34 / 102 =====
+✔
+ Chain of Veriﬁcation (CoVe) 
+¿Qué es? 
+Chain of Veriﬁcation (CoVe) es una técnica que asegura que 
+cada paso de una solución sea correcto antes de avanzar al 
+siguiente. 
+Este enfoque estructurado fomenta veriﬁcar cada etapa del 
+razonamiento o la lógica para detectar errores temprano. 
+Es especialmente útil para depurar código o validar ﬂujos de 
+trabajo complejos. 
+Cuándo usarlo: 
+Depuración paso a paso de funciones o módulos. 
+Validación de pipelines / ﬂujos con múltiples dependencias. 
+Problemas lógicos o de programación donde un error 
+temprano arrastra al resto. 
+“Revisa minuciosamente cada paso para  
+asegurar que la lógica se mantenga antes de  
+pasar a la siguiente fase. 
+Verifica si las suposiciones preliminares están  
+justificadas.” 
+Código: 
+<pega aquí tu código> 
+Ejemplo de prompt 
+You
+
+===== Página 35 / 102 =====
+🎯
+Detección de Intención (Intent Detection) 
+¿Qué es? 
+La detección de intención es un método para descubrir la 
+intención del usuario mediante prompts especíﬁcos, como 
+preguntas. 
+Esta técnica es especialmente útil para consultar un 
+repositorio o base de código. 
+Por ejemplo, podemos usarla para realizar búsquedas 
+indexadas (workspace wide searches) con herramientas 
+como GitHub Copilot e identiﬁcar la información deseada a 
+través de preguntas. “¿Usamos algún componente de gráﬁcos en 
+algún lugar?” 
+Ejemplos: 
+@workspace ¿Dónde puedo encontrar todos 
+los modelos de datos usados por esta función? 
+O En GitHub Copilot: 
+💡
+ Tip: Usa el comando @workspace en GitHub Copilot para una mejor detección de intención. You
+You
+
+===== Página 36 / 102 =====
+🎭
+Role playing 
+¿Qué es? 
+El role playing es un método para explorar la imaginación y 
+perspectivas del agente mediante escenarios interactivos y 
+prompts. 
+Esta técnica es especialmente útil para: 
+Entender diferentes puntos de vista. 
+Difundir conocimiento. 
+Practicar la resolución de problemas en diversas situaciones. “Eres Charles, el diseñador principal responsable 
+de desarrollar un sistema de diseño cohesivo para 
+un SaaS en rápido crecimiento. 
+Tu objetivo es crear una librería de componentes 
+flexible y visualmente consistente en varias 
+páginas. 
+Guía a tu equipo en las mejores prácticas para 
+crear componentes reutilizables en React, 
+enfocándote en mantener la consistencia del 
+diseño.” 
+Ejemplo de prompt 
+You
+💡
+ Tip: Los LLM están entrenados en lenguaje humano y, por lo tanto, son especialmente susceptibles al role 
+playing .
+
+===== Página 37 / 102 =====
+Zero shot prompting 
+¿Qué es? 
+ El Zero Shot Prompting  en programación consiste en 
+pedirle al modelo que genere o comprenda código sin 
+proporcionar ejemplos o contexto previo .
+Este enfoque se apoya en el conocimiento preexistente 
+del modelo  sobre lenguajes de programación y 
+paradi gmas. 
+“Escribe una función en Python que verifique si 
+un número es primo.” 
+Ejemplo de prompt 
+You
+💡
+ Tip:
+ Al usar Zero Shot Prompting , incluye tantas instrucciones y restricciones específicas como sea posible: 
+● Lenguaje de programación  - Framework - Limitaciones - Salida esperada -  etc.
+
+===== Página 38 / 102 =====
+One shot prompting 
+¿Qué es? 
+El One Shot Prompting proporciona un solo ejemplo 
+o contexto para ayudar al modelo a entender cómo 
+abordar un problema de programación. 
+Es útil para: 
+Tareas simples donde un ejemplo aclara 
+suﬁcientemente los requisitos. 
+Situaciones en las que el contexto adicional sirve 
+como información de apoyo. “Así se escribe un bucle básico en Python para 
+imprimir los números del 1 al 5:” 
+“Ahora, escribe un bucle para imprimir los 
+números del 1 al 10.” 
+Ejemplo de prompt 
+💡
+ Tip: Incluye los ejemplos al inicio o al final  del prompt . ¡Así obtendrás mejores resultados! You
+
+===== Página 39 / 102 =====
+Few shot prompting 
+¿Qué es? 
+ El Few Shot Prompting  presenta múltiples ejemplos de 
+código  para mostrar un patrón repetitivo o requisitos de una 
+tarea más compleja. 
+Esta técnica ayuda al modelo a generalizar a partir de los 
+ejemplos  y aplicarlos a nuevos desafíos de programación. 
+“Ejemplo 1: Calcular la suma de una lista de 
+números en Python.” 
+“Ejemplo 2: Calcular el producto de una lista de 
+números en Python.” 
+“Ahora, escribe una función para calcular el 
+promedio de una lista de números.” 
+Ejemplo de prompt 
+💡
+ Tip: Incluye los ejemplos al inicio o al final  del prompt . ¡Así obtendrás mejores resultados! You
+
+===== Página 40 / 102 =====
+Ejemplo de cómo estructurar un prompt 
+Técnicas aplicadas: 
+A: Priming y uso de delimitadores para dar la tarea. 
+B: Establecer reglas. 
+C: Few-shot prompting para mostrar cómo debería lucir la 
+salida y aumentar la probabilidad de coincidencia. 
+D: Proveer tarea/datos para análisis. 
+📌
+ Crédito: Mark Winteringham – AI in Testing  Eres un experto en testing de software. Analiza el texto delimitado por triple 
+numeral y genera preguntas que aclaren ambigüedades en el texto. 
+- Las preguntas se generan usando la heurística Que, Donde, Porque, 
+Cuando, Quien y Como. 
+- Se pueden identificar múltiples preguntas para cada característica 
+de calidad. 
+- Las características de calidad que nos interesan son: Precisión, 
+Seguridad y Accesibilidad. 
+- Salida en formato: Pregunta – Explicación. 
+Texto de entrada:: ¿Qué significa “relevante”? Los criterios de aceptación 
+dicen “resultados de búsqueda relevantes”, pero ¿cómo determinamos qué 
+es relevante y qué no? 
+###  
+Como dueño de un B&B  
+Quiero poder gestionar el acceso de usuarios  
+Para permitir distintos niveles de acceso a múltiples usuarios  
+Características:  
+- La base de datos está configurada con un usuario Admin  
+- A los huéspedes se les pide crear una cuenta para hacer una reserva  
+- El Admin puede ver las cuentas creadas en la plataforma y puede 
+eliminarlas  
+###
+
+===== Página 41 / 102 =====
+🆕
+ ¿Cuándo empezar desde cero? 
+Señales para reiniciar un chat o sesión: 
+●Prompts iniciales vagos 
+●Historial de chat complejo 
+●Errores repetidos 
+●Reaparecen soluciones antiguas 
+💡
+ Tip: Nuevo chat = contexto fresco
+
+===== Página 42 / 102 =====
+🗃
+ Almacenando prompts 
+●Guarda prompts útiles para poder reutilizarlos 
+○ Llamamos los prompt templates 
+○ Almacena los que sean buenos y/o largos. 
+○ Guárdalos como .md o .txt (por ejemplo en Google Drive 
+o en un repositorio). 
+●Los prompts reutilizables se pueden añadir como 
+contexto para Copilot (mas tarde  veremos GitHub 
+Instructions) 
+●Reutilizar prompts ahorra mucho tiempo y además 
+ayuda a otros. “Usamos Bazel para gestionar 
+nuestras dependencias Java, no 
+Maven, así que cuando hables 
+de paquetes Java, dame siempre 
+instrucciones y ejemplos de 
+código usando Bazel. 
+Siempre escribimos JavaScript 
+con comillas dobles y 
+tabulaciones para la indentación, 
+así que cuando tu respuesta 
+incluya código JavaScript, sigue 
+esas convenciones. 
+Nuestro equipo usa Jira para el 
+seguimiento de tareas.” 
+Ejemplo de prompt almacenado:
+
+===== Página 43 / 102 =====
+Context engineering 
+●Podemos deﬁnirlo de manera simple como: 
+“Dar a la IA la información correcta en el 
+momento adecuado.” 
+●Piensa en el LLM como la CPU y en la 
+ventana de contexto como la RAM. 
+○ Debemos cargar en la RAM información 
+concisa y útil. 
+○ Evitar ruido o datos que puedan distraer o 
+causar confusión. 
+●Ejemplos de contexto: Tus pestañas 
+abiertas., El código que seleccionaste.,Los 
+archivos que mencionas con @.
+
+===== Página 44 / 102 =====
+●Revisa siempre el código generado por IA 
+○ Aunque “parezca” o “se sienta” correcto. 
+○ Aunque pase las pruebas, puede introducir tech debt o problemas de 
+seguridad 
+●Usa las capacidades integradas del IDE siempre que sea posible: 
+○ Ej.: renombrar variables, extraer métodos auxiliares. 
+○ O extiéndelo con extensiones (ReSharper, linters, etc.). 
+○ O con herramientas determinísticas (ej. calculadora, ejecutar código). 
+●Aprovecha Git al máximo para manejar los cambios de Copilot 
+○ Ej.: realiza commits frecuentes en tu rama. 
+○ Considera usar Git staging. ✅
+ Mejores prácticas 
+💡
+ Cuando al LLM se le da una herramienta determinística (ej. ejecutar 
+código) → devuelve el resultado correcto.
+
+===== Página 45 / 102 =====
+Planiﬁcación 
+●Intenta descomponer las tareas complejas de antemano. 
+●O puedes pedirle a Copilot que te ayude a planiﬁcar la implementación. 
+●“¿Cómo deberíamos abordar este problema?” 
+Prompting 
+●Usa bien tu propio lenguaje natural en lugar de un inglés/espanol  pobre. 
+●Siempre puedes pedirle a Copilot que responda en otro idioma o que 
+escriba el código y los comentarios en inglés. 
+●También puedes pedirle a Copilot que cree prompts o instrucciones de 
+calidad por ti. 🧠
+ Tips & tricks 
+💡
+ Tip: También puedes usar VismaGPT y Gemini de Google Workspace como herramientas complementarias 
+para planificación y prompting.
+
+===== Página 46 / 102 =====
+●Experimenta con diferentes enfoques. 
+●Comparte descubrimientos en Slack. 
+●Pide ayuda cuando lo necesites. 
+●Aprende de los demás. 
+¡Empecemos a programar! 💡
+🚀
+ ¿Listos para probarlo? 
+Tareas posibles: 
+- Probar el modo Ask con distintos contextos y tags/commands. 
+- Probar el modo Edit. 
+- Experimentar con diferentes formas de prompting y observar el 
+resultado: 
+- Ser especíﬁco / Ser general. 
+- Ser claro / Ser ambiguo. 
+- Dar ejemplos / Usar Zero-shot. 
+- Guardar prompts largos en un documento y hacerlos reutilizables 
+- Compartirlos en Slack. 💡
+
+===== Página 47 / 102 =====
+Ronda de insights 
+➔ Desafíos iniciales enfrentados 
+➔ Compartir primeros logros – ¿qué 
+está funcionando bien? 
+➔ ¿Algo revelador o algún aha moment  
+hasta ahora?
+
+===== Página 48 / 102 =====
+Instrucciones 
+Custom
+
+===== Página 49 / 102 =====
+●Se colocan en el archivo:  .github/copilot-instructions.md 
+●Son declaraciones autocontenidas que agregan contexto o información relevante 
+para complementar las preguntas del usuario en el chat. 
+○ Ejemplo: si quieres agregar X automáticamente a cada solicitud al LLM. 
+●Todo lo relacionado con cómo debería responder Copilot (ej. estilo de código). 
+●Se habilitan/deshabilitan en:  
+github.copilot.chat.codeGeneration.useInstructionFiles 
+●Se pueden especiﬁcar tipos de archivo para que ciertas instrucciones se apliquen 
+automáticamente. Instrucciones Custom
+
+===== Página 50 / 102 =====
+Instrucciones Custom (ejemplo) 
+- Usa siempre tipado explícito en 
+Python 📄
+copilot-instructions.md
+
+===== Página 51 / 102 =====
+Instrucciones Custom (otros ejemplos)
+
+===== Página 52 / 102 =====
+Instrucciones Custom 
+●Ten en cuenta que el archivo de 
+instrucciones personalizadas puede 
+ser bastante largo. 
+●Puedes considerar mover las cosas 
+relacionadas con tareas a un 
+prompt separado, pero recuerda 
+usar ese prompt. 
+●Recuerda: las custom instructions se 
+suman a la ventana de contexto.
+
+===== Página 53 / 102 =====
+🏢
+ Instrucciones personalizadas organizacionales 
+Esto permite establecer instrucciones predeterminadas para todos los usuarios de una 
+organización, asegurando una experiencia consistente en todos los equipos.
+
+===== Página 54 / 102 =====
+Múltiples archivos de instrucciones personalizadas 
+●Puedes almacenar instrucciones personalizadas en la 
+carpeta: 
+.github/instructions con el formato *.instructions.md. 
+●Para aplicar automáticamente una instrucción debes usar 
+applyTo. 
+●Puedes referenciar otros archivos de instrucciones con 
+enlaces Markdown 
+●(ej. [index](../index.ts)), o como #index. 
+●Mas info aca general-coding.instructions.md :
+---
+applyTo: "**" 
+---
+Instructions for all files… 
+python-coding.instructions.md :
+---
+applyTo: "*.py" 
+---
+Instructions for Python files… 
+Apply the [general coding 
+guidelines](./general-coding.instr
+uctions.md) to all code. 
+typescript-and-react.instructions.md :
+---
+applyTo: "**/*.ts,**/*.tsx" 
+---
+Instructions for Typescripts and React 
+files… 
+📄
+📄
+📄
+
+===== Página 55 / 102 =====
+⚙
+ Copilot tiene instrucciones predeﬁnidas 
+1Instrucciones para generación de código 
+Prompt principal para la generación de código. 
+github.copilot.chat.codeGeneration.instructions 
+2Instrucciones para generación de tests 
+Ejemplo: con el comando @workspace /tests. 
+github.copilot.chat.testGeneration.instructions 
+3Instrucciones para revisión de código 
+github.copilot.chat.reviewSelection.instructions 
+4Instrucciones para generación de mensajes de commit 
+github.copilot.chat.commitMessageGeneration.instructions 
+5Instrucciones para generación de títulos y descripciones de Pull Requests 
+github.copilot.chat.pullRequestDescriptionGeneration.instructions 
+Requiere instalar GitHub Pull Requests  extension
+
+===== Página 56 / 102 =====
+Custom 
+Prompts
+
+===== Página 57 / 102 =====
+🗃
+ Custom prompts 
+●Se usan para crear prompts reutilizables para tareas iguales o similares a lo largo de la vida 
+de un proyecto. 
+●Se almacenan en la carpeta: .github/prompts como archivos Markdown. 
+○Deben llamarse:  xxx.prompt.md 
+●Habilitar en la conﬁguración: chat.promptFiles  setting 
+●Los archivos de prompt también pueden referenciar otros archivos de prompt: 
+○Usar #ﬁle:xxx.prompt.md 
+●Usar el caracter / + el nombre del prompt  ->          /<nombre_del_prompt> 
+Conﬁg - > "github.copilot.chat.promptFiles": true 
+👉
+ Más información en la documentación oﬁcial sobre reusable prompt ﬁles. Mas info aca
+
+===== Página 58 / 102 =====
+📄
+Ejemplo de Custom Prompt 
+📌
+ Documenta una tarea reutilizable para generar un formulario en React. 
+react-form.prompt.md
+
+===== Página 59 / 102 =====
+📄
+(Otro) ejemplo de Custom Prompt 
+📌
+ Documenta prácticas de seguridad reutilizables para APIs REST, que 
+pueden usarse para realizar revisiones de seguridad. 
+security-api.prompt.md
+
+===== Página 60 / 102 =====
+Chat modes
+
+===== Página 61 / 102 =====
+💬
+ Chat modes para Copilot 
+●Conﬁguraciones predeﬁnidas para el comportamiento del chat de IA 
+●Se usan para tareas especíﬁcas (ej. hacer preguntas, editar código, 
+etc.). 
+●Puedes cambiar entre modos de chat seleccionando el modo 
+preferido desde el menú desplegable en Copilot. 
+●Pueden crearse como un archivo de chat mode para el workspace o 
+para el perﬁl de usuario. 
+●Los modos de chat se almacenan en: 
+.github/chatmodes  como Markdown ﬁles, 
+Ejemplo> 
+.github/chatmodes/refactoring.chatmode.md
+
+===== Página 62 / 102 =====
+Chat mode (ejemplo)  
+●En la estructura de un archivo de chat mode puedes agregar un 
+encabezado (description, tools, model, etc.). 
+○FEjemplo: exponer solo ciertas herramientas para ese modo de chat. 
+●Y un cuerpo con las instrucciones del modo de chat. 
+○Aquí puedes deﬁnir guías especíﬁcas, prompts, etc..
+
+===== Página 63 / 102 =====
+⚙
+ Conﬁguración de Chat Modes 
+●Puedes gestionar los chat modes existentes desde el botón Conﬁgure Chat. 
+●En la lista, puedes localizar los chat modes y ver dónde están almacenados: (En la carpeta 
+de datos de usuario O en .github/chatmodes ) 
+●Acciones disponibles: Copiar o mover., Editar el nombre., Eliminar chat mode. 
+👉
+ Para más información sobre prompts, instrucciones y chat 
+modes, consulta el repositorio awesome-copilot .
+
+===== Página 64 / 102 =====
+👀
+Copilot Vision 
+●¡Puedes incluir imágenes en el chat! 
+○Drag & drop 
+○Añadir contexto 
+●Casos de uso útiles: 
+○Generar código a partir de imágenes. 
+○Discutir diagramas y gráﬁcos. 
+○Conversar sobre decisiones de arquitectura. 
+○Dar a Copilot una visión general del frontend (por 
+ejemplo, usando capturas de pantalla). 
+○Identiﬁcar qué código es responsable de una parte 
+especíﬁca de la UI.
+
+===== Página 65 / 102 =====
+Copilot Voice Mode 🗣
+●Puede ser más rápido. 
+●Útil cuando vocalizas tus ideas. 
+●Más interactivo al trabajar en pareja 
+○(ej. pair programming). 
+●Desactiva el auto–send con: 
+○accessibility.voice.speechTimeout -> 0
+
+===== Página 66 / 102 =====
+Agent Mode Veamos más de cerca 
+Un modo autónomo capaz de construir una funcionalidad 
+completa por sí mismo.
+
+===== Página 67 / 102 =====
+Agent mode 
+●Un “programador autónomo y par”. 
+●Le das una tarea → él trabaja. 
+●A diferencia de Edit, puede iterar sobre su propio 
+trabajo. 
+●Usa múltiples solicitudes al LLM y “piensa”. 
+○Hace su propia planiﬁcación. 
+○Descompone tareas grandes en partes más 
+pequeñas. 
+○Usa un bucle de retroalimentación. 
+●Te pedirá conﬁrmación antes de ejecutar 
+comandos en la terminal. 
+○“YOLO mode” con chat.tools.autoApprove 
+Permite aprobar automáticamente.
+
+===== Página 68 / 102 =====
+Agent mode 
+(ejemplo de prompt) 
+Generó esto
+
+===== Página 69 / 102 =====
+Pero como funciona realmente?
+
+===== Página 70 / 102 =====
+⚙
+ Ejecución en segundo plano con Copilot 
+●El agente de Copilot puede trabajar en GitHub Issues en segundo plano. 
+●Asigna un issue a Copilot y comenzará a trabajar ( (ver ejemplo). )
+●Al ﬁnalizar, también recibirás un correo electrónico. 
+●📌
+ Nota: Esto requiere una licencia más avanzada para la organización.
+
+===== Página 71 / 102 =====
+Tips & tricks Antes de pasar a la práctica, veamos
+
+===== Página 72 / 102 =====
+●Pueden incluir información universal sobre el repositorio, como: 
+○Tecnologías y versiones que usas. 
+○Cómo agregar un nuevo paquete: usar X en la línea de comandos, no 
+editar directamente package.json. 
+○Cómo compilar el producto. 
+○Cómo ejecutar las pruebas (ej. unit tests). 
+○Cómo iniciar el servidor. 
+○Cómo construir el proyecto. 
+○Etc.
+👉
+ Este tipo de instrucciones serán importantes en el futuro para desarrolladores y 
+Agentic AI. 
+📌
+ Mueve las secciones especíﬁcas de tareas a sus propios archivos en: 
+.github/prompt ﬁles 📄
+ Custom Instructions
+
+===== Página 73 / 102 =====
+●Crear una estructura del proyecto para el LLM. 
+Esto puede usarse con Copilot para darle una visión general del proyecto. 
+○Ejemplo: 
+“Crea una estructura en formato Markdown mostrando qué contiene 
+cada directorio.” 
+○Añadir al archivo: 
+.github/copilot-instructions 
+Así copilot comprende tu estructura de carpetas 
+●Generación de código 
+“Escribe siempre docstrings para cada función y clase. 
+●Los nombres de variables deben estar en CamelCase y en inglés. 
+●No escribas otros comentarios.” 
+Colocar en: github.copilot.chat.codeGeneration.instructions 📌
+ Otros ejemplos de instrucciones
+
+===== Página 74 / 102 =====
+●Cuando Copilot genere algo útil, usa git add para agregar los archivos al 
+área de staging. 
+●Si el siguiente uso de Copilot hace un desastre 😅
+, usa git restore para 
+volver al estado anterior. 
+●Para una secuencia más larga de cambios: Haz commits de cada cambio. 
+También puedes hacer un merge squash del PR en un único commit. 
+👉
+ Merge squash es una forma de integrar cambios de una rama en otra (por 
+ejemplo, de una rama feature a main) combinando todos los commits en un 
+único commit. 💾
+ Usa Git para guardar los cambios
+
+===== Página 75 / 102 =====
+●Experimenta con diferentes enfoques. 
+●Comparte descubrimientos en Slack. 
+●Pide ayuda cuando lo necesites. 
+●Aprende de los demás. 
+¡Empecemos a programar! 💡
+🚀
+ ¿Listos para probarlo? 
+Tareas posibles: 
+- Crear archivo(s) de instrucciones personalizadas 
+describiendo tu tech stack, ﬂujo de trabajo y convenciones. 
+- Crear un prompt ﬁle para tareas recurrentes. 
+- Usar el Agent Mode para crear una funcionalidad más 
+grande. 💡
+
+===== Página 76 / 102 =====
+Ronda de insights 
+➔ Desafíos iniciales enfrentados 
+➔ Compartir primeros logros – ¿qué 
+está funcionando bien? 
+➔ ¿Algo revelador o algún aha moment  
+hasta ahora?
+
+===== Página 77 / 102 =====
+Model Context Protocol (MCP) 🔍
+ Mirando más de cerca
+
+===== Página 78 / 102 =====
+●Una forma estandarizada para que los LLM llamen a 
+herramientas externas, bases de datos, prompts y 
+recursos. 
+○Ejemplo: Jira y GitHub. 
+●El LLM decide qué herramienta usar y qué entrada darle. 
+●Podemos conectar servidores MCP a nuestros IDEs. 
+○Y permitir que GitHub Copilot acceda a ellos. 
+○Leer mas info aca 
+⚠
+ ¡Cuidado al conectarse a un servidor MCP!  Asegúrate de: 
+ Ser consciente de la conexión / Estar familiarizado con el servidor / 
+Conﬁar en él antes de usarlo. 🌐
+ Model Context Protocol (MCP)
+
+===== Página 79 / 102 =====
+●Las Tools anuncian funciones con lista de parámetros y 
+descripción (similar a una API web para interacciones con LLMs). 
+○ Los Resources exponen datos (similar a requests GET). 
+○ Las Tools proveen funcionalidades (similar a POST/PUT). 
+●Generalmente los servidores MCP pueden ejecutarse de forma 
+local. 
+○⚠
+ Ten cuidado de no exponer puertos. 
+●Problemas de MCP: 
+○Seguridad deﬁciente en herramientas remotas: 
+¿Qué pasa si la herramienta cambia? - Riesgo de pedir 
+archivos sensibles. 
+○La autorización aún se está estandarizando. 
+●📌
+ Una lista de servidores MCP puede encontrarse aqui  y aca
+(NO han sido veriﬁcados ni validados). 🧩
+ Model Context Protocol (MCP) 
+El LLM sabrá qué herramienta o 
+recurso expuesto usar según la 
+consulta.
+
+===== Página 80 / 102 =====
+●Habilitar chat.mcp.enabled en VS Code (puede requerir aprobación de la organización). 
+●Seguir las instrucciones disponibles instrucciones aca  para agregar un servidor MCP. ⚙
+ Agregar un nuevo servidor MCP en VS Code
+
+===== Página 81 / 102 =====
+⭐
+ Lista de servidores MCP útiles de Visma  
+Otros ejemplos pueden ser: 
+●Control Browser 
+●GitHub Integration 
+●AWS 
+●Azure 
+●Cloudﬂare 
+●Pulumi 
+●Jetbrains IDE 🌐
+ Servidores interesantes
+
+===== Página 82 / 102 =====
+●Clonar el repositorio: 
+https://github.com/Visma-Tech-Cloud-and-VCDM/
+example-mcp-servers 
+●Conﬁgurar el archivo .vscode/mcp.json  
+●Iniciar el servidor. 
+●Usar Agent Mode y hacer una consulta de 
+ejemplo: 
+“¿Cuál es el clima en Nueva York?” 
+🖥
+ Servidor MCP (ejemplo) 
+{
+   "servers" : {
+       "my-weather-server" : {
+           "type" : "stdio" ,
+           "command" : 
+"/opt/homebrew/bin/uv" ,
+           "args" : [
+               "--directory" ,          
+"/Users/marcus/repos/Visma-Tech-Cloud-and
+-VCDM/weather_mcp" ,
+               "run" ,
+               "weather.py" 
+           ] 
+       } 
+   } 
+}
+
+===== Página 83 / 102 =====
+Automatización de pruebas manuales 
+○Conectar Playwright MCP. 
+○Opcional: conectar Jira MCP (o descargar issue de Jira). 
+○Pedir a Copilot que: 
+■Recupere el ticket de Jira X con la información del caso de prueba manual. 
+■Ejecute el caso de prueba paso a paso usando Playwright. 
+■Obtenga ubicaciones de botones (etc.) usando XPath. 
+■Cree un nuevo método de prueba para testing automatizado. 
+🧪
+ Caso de uso MCP (ejemplo 1/2)
+
+===== Página 84 / 102 =====
+Obtener desde Jira e implementar en segundo plano 
+○Leer el artículo de Space  sobre cómo conectar Jira y GitHub a tu IDE. 
+○Activar fácilmente la implementación en segundo plano de un ticket de Jira. ⚡
+ Caso de uso MCP (ejemplo 2/2)
+
+===== Página 85 / 102 =====
+IA Riesgos 👀
+ Echemos un vistazo a…
+
+===== Página 86 / 102 =====
+●Podemos elegir ignorar y no exponer ciertos archivos. 
+○Se puede conﬁgurar en GitHub, a nivel de repositorio o de organización. 
+○Cuidado con: Claves de API 🔑
+ -  Credenciales 🔐
+ -  Datos de producción/clientes 󰳕
+ 
+○⚠
+ Algunas cosas nunca deberían exponerse en Internet. 
+●Efectos 
+○No habrá code completion en los archivos afectados. 
+○Su contenido no inﬂuirá en las sugerencias de code completion en otros archivos. 
+○Tampoco informará las respuestas de GitHub Copilot Chat. 
+○Los archivos afectados no serán revisados en un Copilot code review. 
+●Lee más sobre esto aquí 🗂
+ Ignorando archivos
+
+===== Página 87 / 102 =====
+●Ir al repositorio en GitHub. 
+●Navegar a Settings > Copilot. 
+●Conﬁgurar los patrones de exclusión de 
+archivos. 🗂
+ Ignorar archivos a nivel de repositorio
+
+===== Página 88 / 102 =====
+●Ir a la organización en GitHub. 
+●Navegar a Settings > Copilot > Content 
+exclusion. 
+●Conﬁgurar los patrones de exclusión de 
+archivos. 🏢
+ Ignorar archivos a nivel organizacional
+
+===== Página 89 / 102 =====
+●No guardes archivos de datos innecesarios en el workspace. 
+○Archivos en exceso también ralentizan Copilot Agent. 
+○Usa un directorio “tmp” (o similar) y exclúyelo en la conﬁguración. 
+○Almacena datos en bases de datos seguras o equivalentes. 
+●Deuda técnica y seguridad 
+○No aceptes ciegamente todo, incluso si pasa las pruebas. 
+○Los LLM no siempre conocen la información más reciente (seguridad, versiones 
+de frameworks, vulnerabilidades, etc.). 
+■Los LLM suelen tener un límite de conocimiento (cut-oﬀ), incluso si pueden 
+buscar en la web. 
+■Podemos usar otras herramientas como Dependabot para mitigar riesgos. 🕵
+ Otros riesgos
+
+===== Página 90 / 102 =====
+Copilot Code 
+Review 🔎
+ Veamos…
+
+===== Página 91 / 102 =====
+●Selecciona el archivo. 
+Elige “GitHub Copilot: Review and Comment” desde la 
+paleta de comandos de VS Code. Review con Copilot 
+●⚠
+ Recuerda: ¡No aceptes 
+nada ciegamente!
+
+===== Página 92 / 102 =====
+●También puedes revisar los 
+cambios realizados por Copilot 
+antes de hacer el commit. 
+📖
+ Para más información consulta: 
+Using GitHub Copilot code review 
+📂
+ Revisar todos los cambios no conﬁrmados
+
+===== Página 93 / 102 =====
+●También puedes solicitar un resumen de cambios de un pull request directamente en 
+GitHub. 
+🔎
+ Resúmenes de Pull Request en GitHub
+
+===== Página 94 / 102 =====
+●Herramientas de AI Code Review incluyen: 
+○CodeRabbit  ((la que consideramos mejor) 
+○Google Code Assist  (muy cerca en segundo lugar) 
+○GitHub Code Review  (la peor opción) 
+📌
+ Los equipos que habilitan AI Code Review en sus pull requests suelen notar el 
+beneﬁcio desde el primer día de integración (ver este post en Visma Space post ).🤖
+ Expande más con AI Code Review 📢
+ Publicidad no paga 
+😊
+
+===== Página 95 / 102 =====
+The Gen AI stack (1/2) 
+Read Space article on the diagram
+
+===== Página 96 / 102 =====
+The Gen AI stack (2/2) 
+● The Who  (previous slide) is the 
+processor and its environment. 
+● The What  is the data and knowledge 
+it processes (context). 
+● The How  is the method it uses to 
+reason and act (orchestration).
+
+===== Página 97 / 102 =====
+●Ejemplos: 
+○Herramientas de linting 
+○Análisis estadístico 
+○Ejecutores de pruebas automatizadas 
+○Tu pipeline de CI/CD 
+●Aplica el principio de “shift left”: ejecuta validaciones en pre-commit hooks o en GitHub 
+Actions. 
+●Exige que las pruebas pasen antes de fusionar el pull request (ej. GitHub Actions). 
+⚠
+ Recuerda: Limpia sobre la marcha, toma distancia y sé crítico con la base de código. 
+Pregúntate: “Si yo lo hubiera escrito, ¿estaría estructurado de otra manera?” 💪
+ Usa la tecnología como guardián
+
+===== Página 98 / 102 =====
+●Experimenta con diferentes enfoques. 
+●Comparte tus descubrimientos en 
+Slack. 
+●Pide ayuda cuando lo necesites. 
+●Aprende de los demás. 
+¡Empecemos a programar! 💡
+🚀
+ ¿Listos para probarlo? 
+Tareas posibles: 
+- Probar un servidor MCP. 
+- Imaginar dónde encajan los servidores MCP en tu ﬂujo de trabajo. 
+- Proponer exclusiones de contenido. 
+- Pensar en riesgos de la IA. 
+- Revisar archivos de código usando Copilot Code Review. 
+- ¡Seguir usando Agent Mode! 💡
+
+===== Página 99 / 102 =====
+●Take-away 
+●¿Cómo vas a usar Copilot en el futuro? 
+●Opiniones rápidas sobre el formato del 
+workshop. 
+🌟
+ Reﬂexiones ﬁnales
+
+===== Página 100 / 102 =====
+➡
+ Próximos pasos 
+●📋
+ Cuestionario  corto → por favor completarlo 
+ahora. 
+○⏱
+ Dedica unos minutos para darnos feedback y 
+ayudarnos a mejorar el formato para los demás 
+equipos. ¡Gracias! 
+○✅
+ Necesario para registrar la asistencia en Visma 
+Learn 🥕
+●📊
+ Encuesta en un mes → ¿efectos a largo plazo?
+
+===== Página 101 / 102 =====
+○ Actuar como punto de contacto local para el uso de AI en 
+tu equipo. 
+○ Promover la adopción de buenas prácticas con 
+herramientas como Copilot. 
+○ Compartir aprendizajes, ejemplos y tips dentro de tu área. 
+○ Motivar a otros a participar en los workshops y 
+entrenamientos. 
+○ Recoger feedback de tu equipo y transmitirlo para mejorar 
+el programa. 
+○ Ser referente en cómo aplicar AI al trabajo diario. 🤝
+ 
+Rol del 
+Embajador de 
+AI
+
+===== Página 102 / 102 =====
+Gracias!

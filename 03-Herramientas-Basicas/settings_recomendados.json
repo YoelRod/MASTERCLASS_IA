@@ -1,0 +1,40 @@
+{
+    "// ========== GITHUB COPILOT ==========": "",
+    "github.copilot.enable": true,
+    "github.copilot.editor.enableAutoCompletions": true,
+    "github.copilot.editor.enableCodeActions": true,
+    
+    "// Sugerencias más agresivas": "",
+    "editor.inlineSuggest.enabled": true,
+    "editor.inlineSuggest.showToolbar": "always",
+    "editor.suggestSelection": "first",
+    
+    "// ========== PRODUCTIVIDAD ==========": "",
+    "// Mostrar sugerencias más rápido": "",
+    "editor.quickSuggestionsDelay": 10,
+    "editor.suggestOnTriggerCharacters": true,
+    
+    "// Mejor visibilidad de Copilot": "",
+    "workbench.colorCustomizations": {
+        "editorInlayHint.foreground": "#868686f0",
+        "editorInlayHint.background": "#f0f0f000"
+    },
+    
+    "// ========== INTERFAZ ==========": "",
+    "editor.fontSize": 14,
+    "editor.lineHeight": 1.6,
+    "editor.minimap.enabled": true,
+    "editor.wordWrap": "on",
+    
+    "// ========== AUTOCOMPLETADO ==========": "",
+    "editor.tabCompletion": "on",
+    "editor.acceptSuggestionOnCommitCharacter": true,
+    "editor.acceptSuggestionOnEnter": "on",
+    
+    "// ========== CONFIGURACIÓN AVANZADA COPILOT ==========": "",
+    "github.copilot.advanced": {
+        "length": 500,
+        "temperature": 0.1,
+        "top_p": 0.1
+    }
+}
